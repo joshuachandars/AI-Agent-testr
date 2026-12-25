@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="token" content="__TOKEN__">
+  <title>AI Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Agent</h1>
+    <button id="project" class="project" title="Change project folder"></button>
+    <span id="usage" class="usage" title="How much of the AI model's memory this chat uses"></span>
+    <button id="settings">Settings</button>
+    <button id="new-chat">New chat</button>
+  </header>
+
+  <main id="scroll">
+    <div id="log" role="log" aria-label="Conversation">
+      <section id="welcome">
+        <h2>What are we working on?</h2>
+        <p>I can write and fix code, run it, and answer questions.
+           I'll ask before I change a file or run a command.</p>
+        <div class="ideas">
+          <button>Look through this project and explain what it does</button>
+          <button>Find and fix bugs in my code</button>
+          <button>Build a simple to-do web page with HTML, CSS and JavaScript</button>
+          <button>Teach me Python with a small example</button>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" hidden>Working…</p>
+    <details id="activity" hidden>
+      <summary>Steps and thinking</summary>
+      <div id="activity-log" tabindex="0" aria-label="Steps and thinking"></div>
+    </details>
+  </main>
+
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="Ask for anything"
+              aria-label="Message"></textarea>
+    <button id="send" class="primary">Send</button>
+    <button id="stop" type="button" hidden>Stop</button>
+  </form>
+
+  <dialog id="dialog">
+    <form id="settings-form">
+      <h2>Settings</h2>
+      <label for="folder">Project folder</label>
+      <input id="folder" autocomplete="off" spellcheck="false">
+      <p class="hint">The full path of the folder to work in. Changing it starts a new chat.</p>
+      <p id="settings-error" class="problem" role="alert"></p>
+      <div class="actions">
+        <button class="primary">Save</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

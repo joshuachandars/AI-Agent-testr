@@ -1,0 +1,7 @@
+# Private: activity log and backups of your files
+data/
+workspace/
+.env
+.env.*
+__pycache__/
+.venv/

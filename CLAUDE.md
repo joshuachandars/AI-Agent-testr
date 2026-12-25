@@ -1,0 +1,2 @@
+-this ai agent project is open source 
+-does not use a valid api key
