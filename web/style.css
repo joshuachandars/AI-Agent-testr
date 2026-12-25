@@ -1,18 +1,19 @@
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f7f8f7, #151918);
-  --panel: light-dark(#ffffff, #1d2321);
-  --text: light-dark(#1b2422, #e4eae7);
-  --muted: light-dark(#5b6764, #9aa8a3);
-  --line: light-dark(#d9dfdc, #323b38);
-  --accent: light-dark(#0b6b57, #5fd0b3);
-  --on-accent: light-dark(#ffffff, #0c1f1a);
-  --mine: light-dark(#e3efeb, #26352f);
-  --code: light-dark(#eef1f0, #111514);
+  --bg: light-dark(#f5f1e6, #262522);
+  --panel: light-dark(#fcfaf3, #302f2b);
+  --text: light-dark(#2b2621, #ece7da);
+  --muted: light-dark(#6b6255, #aea593);
+  --line: light-dark(#d8cfbb, #48453d);
+  --accent: light-dark(#ad4f2d, #dc7f5f);
+  --on-accent: light-dark(#ffffff, #231a15);
+  --mine: light-dark(#ebe3d0, #3a3731);
+  --code: light-dark(#eee8d9, #1e1d1a);
   --add: light-dark(#dcf3e3, #17382a);
   --remove: light-dark(#fbe3e1, #45211f);
   --problem: light-dark(#a92b22, #ff9d94);
   --ask: light-dark(#b26a00, #f0b45a);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: "Cascadia Code", Consolas, monospace;
 }
 
@@ -26,7 +27,8 @@ body {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  /* A faint paper grain over the background color. */
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
   color: var(--text);
   font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
 }
@@ -48,16 +50,17 @@ header {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 3px double var(--line);
 }
-h1 { margin: 0; font-size: 17px; white-space: nowrap; }
+h1, h2, h3 { font-family: var(--serif); }
+h1 { margin: 0; font-size: 20px; white-space: nowrap; }
 header button { white-space: nowrap; font-size: 14px; }
 .project {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-right: auto;
+  background: none;
   border-color: transparent;
   color: var(--muted);
   font-family: var(--mono);
@@ -76,11 +79,15 @@ main { flex: 1; overflow-y: auto; padding: 24px 16px; }
 .thought { margin: 8px 0; color: var(--muted); }
 .thought div { padding-left: 10px; border-left: 2px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
 
-#welcome { padding-top: 8vh; }
-#welcome h2 { margin: 0 0 6px; font-size: 28px; }
-#welcome p { margin: 0 0 20px; color: var(--muted); max-width: 56ch; }
+/* Before the first message, the greeting and message box sit together mid-page. */
+body:has(#welcome) main { flex: 0 1 auto; margin-top: auto; padding-bottom: 12px; }
+body:has(#welcome) #composer { margin-bottom: auto; }
+#welcome { text-align: center; }
+.ornament { display: block; width: 180px; margin: 0 auto 14px; color: var(--accent); }
+#welcome h2 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 42px); font-weight: 400; line-height: 1.15; }
+#welcome p { margin: 0 auto 26px; color: var(--muted); max-width: 48ch; font: italic 17px/1.5 var(--serif); }
 .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 10px; }
-.ideas button { text-align: left; padding: 12px 14px; }
+.ideas button { text-align: left; padding: 12px 14px; font-family: var(--serif); }
 
 .user {
   width: fit-content;
@@ -92,7 +99,7 @@ main { flex: 1; overflow-y: auto; padding: 24px 16px; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.reply { margin: 12px 0; overflow-wrap: anywhere; }
+.reply { margin: 12px 0; overflow-wrap: anywhere; font-family: var(--serif); font-size: 17px; }
 .reply h3 { margin: 18px 0 6px; font-size: 17px; }
 .reply p { margin: 8px 0; }
 .reply ul, .reply ol { margin: 8px 0; padding-left: 26px; }
@@ -106,7 +113,7 @@ pre {
   tab-size: 4;
 }
 pre code { padding: 0; background: none; font: inherit; }
-.block { margin: 12px 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.block { margin: 12px 0; font-family: "Segoe UI", system-ui, sans-serif; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .block-bar {
   display: flex;
   justify-content: space-between;
@@ -156,6 +163,7 @@ details pre { max-height: 320px; }
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+#input::placeholder { color: var(--muted); opacity: 1; }
 #composer button { padding: 10px 18px; }
 
 dialog {
