@@ -10,6 +10,13 @@ let busy = false;
 let reply = null;   // the reply currently being written: { box, text }
 let thought = null; // the thinking currently being written
 
+// "light", "dark", or "" to match the computer. style.css does the rest.
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+}
+setTheme(localStorage.getItem("theme") || "");
+
 async function api(name, data = {}) {
   const response = await fetch("/api/" + name, {
     method: "POST",
@@ -349,6 +356,7 @@ welcome.querySelectorAll("button").forEach((idea) => {
 
 $("settings").onclick = $("project").onclick = () => {
   $("folder").value = $("project").textContent;
+  $("theme").value = document.documentElement.dataset.theme;
   $("settings-error").textContent = "";
   $("dialog").showModal();
 };
@@ -358,6 +366,7 @@ $("settings-form").onsubmit = async (event) => {
   try {
     const folder = $("folder").value.trim();
     if (folder !== $("project").textContent) await api("new", { project: folder });
+    setTheme($("theme").value);
     $("dialog").close();
   } catch (error) {
     $("settings-error").textContent = error.message;

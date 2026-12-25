@@ -20,6 +20,11 @@
   <main id="scroll">
     <div id="log" role="log" aria-label="Conversation">
       <section id="welcome">
+        <svg class="ornament" viewBox="0 0 180 16" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M0 8h68M112 8h68M20 11h44M116 11h44"/>
+          <path d="M90 1l7 7-7 7-7-7z" fill="currentColor"/>
+          <path d="M75 5l3 3-3 3-3-3zM105 5l3 3-3 3-3-3z"/>
+        </svg>
         <h2>What are we working on?</h2>
         <p>I can write and fix code, run it, and answer questions.
            I'll ask before I change a file or run a command.</p>
@@ -51,6 +56,12 @@
       <label for="folder">Project folder</label>
       <input id="folder" autocomplete="off" spellcheck="false">
       <p class="hint">The full path of the folder to work in. Changing it starts a new chat.</p>
+      <label for="theme">Appearance</label>
+      <select id="theme">
+        <option value="">Same as my computer</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
       <p id="settings-error" class="problem" role="alert"></p>
       <div class="actions">
         <button class="primary">Save</button>
