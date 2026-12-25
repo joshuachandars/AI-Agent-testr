@@ -22,7 +22,7 @@ from pathlib import Path
 import anthropic
 from anthropic import beta_tool
 
-# ---- Settings you can change ----
+
 BASE_MODEL = "mimo-v2.6:9b"  # any Ollama model that supports tools; bigger is smarter but slower
 CONTEXT = 32768          # tokens the model can hold in mind; more needs more graphics memory
 MAX_REPLY = 8192         # tokens per reply, including its thinking
@@ -103,7 +103,8 @@ def connect():
         raise SetupError("Ollama isn't running. Install it from https://ollama.com or open it, "
                          "then try again.") from None
     # Ollama understands the same requests as this library. The library insists on a key, but
-    # Ollama ignores it. trust_env=False keeps requests away from any proxy.
+    # Ollama ignores it. trust_env=False keeps requests away from any proxy, Ollama helps to 
+    # keep the ai agent free and open source
     return anthropic.Anthropic(api_key="not-used", base_url=OLLAMA,
                                http_client=anthropic.DefaultHttpxClient(trust_env=False))
 
