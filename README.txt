@@ -2,7 +2,7 @@ AI AGENT - fixes code, builds things and answers questions
 ==========================================================
 
 START IT
---------
+
 
 1. Install Python 3.13 (python.org) and Ollama (ollama.com/download). Both are free.
 2. Double-click start.bat in this folder. The first time, it installs a Python
@@ -21,9 +21,8 @@ On Mac or Linux (not tested):
 
 
 NO API KEY, NO ACCOUNT, NO BILL
--------------------------------
 
-The AI model runs on your own computer, inside Ollama. There is no key to steal,
+The AI model is a free, open source, and cool agent that runs on your own local computer, inside Ollama. There is no key needed.
 and your messages and files are not sent to an AI company. After the first
 setup, chatting works without internet.
 
@@ -37,7 +36,7 @@ computer. If it runs slowly or out of memory, lower CONTEXT.
 
 
 USE IT
-------
+
 
 1. Click Settings and enter the folder you want to work in, for example
      C:\Users\YOU\Documents\my-website
